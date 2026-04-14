@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Cargando presentación...</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #f5f5f5;
+    }
+    p { color: #555; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <p>⏳ Abriendo presentación...</p>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+    import { getDatabase, ref, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyD4Qj8bactGba-XNWbc3HH6AtmGGGNd4yY",
+      authDomain: "verticlean-limpieza-en-altura.firebaseapp.com",
+      databaseURL: "https://verticlean-limpieza-en-altura-default-rtdb.firebaseio.com",
+      projectId: "verticlean-limpieza-en-altura",
+      storageBucket: "verticlean-limpieza-en-altura.firebasestorage.app",
+      messagingSenderId: "591063404893",
+      appId: "1:591063404893:web:feea3d880a763cfdfe18b4"
+    });
+
+    const db = getDatabase(app);
+
+    // Suma 1 visita en Realtime Database
+    await runTransaction(ref(db, "visitas/presentacion"), (current) => {
+      return (current || 0) + 1;
+    });
+
+    // 🔧 REEMPLAZA ESTA URL con el link de tu PDF en Firebase Storage
+    window.location.href = "Verticlean-Limpieza-en-AlturaRd.pdf";
+  </script>
+</body>
+</html>
